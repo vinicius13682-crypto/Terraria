@@ -192,18 +192,22 @@ def build_platform_stairs(
     direction: Literal["right", "left"] = "right",
     platform_tile: str = "wood_platform",
     opening_width: int = 3,
+    hammered: bool = True,
 ) -> None:
     """Place diagonal platform stairs rising upward by ``height`` rows.
 
     Starts at ``(x_start, y_start)`` and moves upward (decreasing ``y``)
     by 1 tile per row in the chosen horizontal direction.
+    When ``hammered=True``, sets the corresponding slope so Terraria renders
+    a smooth continuous staircase instead of flat floating bars.
     """
     step_x = 1 if direction == "right" else -1
+    stair_slope = (SLOPE_DOWN_LEFT if direction == "right" else SLOPE_DOWN_RIGHT) if hammered else SLOPE_NONE
     for i in range(height):
         tx = x_start + i * step_x
         ty = y_start - i
         if grid.in_bounds(tx, ty):
-            grid.set_tile(tx, ty, platform_tile, slope=SLOPE_NONE)
+            grid.set_tile(tx, ty, platform_tile, slope=stair_slope)
             # Ensure vertical headroom above the stair
             for clear_dy in (1, 2):
                 if grid.in_bounds(tx, ty - clear_dy) and i < height - 1:
@@ -218,7 +222,7 @@ def build_platform_stairs(
     for dx in range(opening_width):
         px = landing_x + dx * step_x
         if grid.in_bounds(px, landing_y):
-            grid.set_tile(px, landing_y, platform_tile)
+            grid.set_tile(px, landing_y, platform_tile, slope=SLOPE_NONE)
 
 
 def place_door(

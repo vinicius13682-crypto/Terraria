@@ -305,6 +305,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             ctx.lineTo(x0, y0 + s);
             ctx.closePath();
             ctx.fill();
+          } else if (slope === 3) {
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x0 + s, y0);
+            ctx.lineTo(x0, y0 + s);
+            ctx.closePath();
+            ctx.fill();
+          } else if (slope === 4) {
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x0 + s, y0);
+            ctx.lineTo(x0 + s, y0 + s);
+            ctx.closePath();
+            ctx.fill();
           } else {
             ctx.fillRect(x0, y0, s, s);
             ctx.strokeStyle = 'rgba(0,0,0,0.22)';
@@ -316,20 +330,46 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // 3. Platforms, Doors, Furniture, Torches
       if (chkFurn.checked) {
-        for (const [x, y, tId, , , , , fy] of currentBP.cells) {
+        for (const [x, y, tId, , slope, , , fy] of currentBP.cells) {
           if (tId === null) continue;
           const info = getTileInfo(tId);
           if (info.cat === 'solid') continue;
           const x0 = x * s, y0 = y * s;
           if (info.cat === 'platform') {
             const barH = Math.max(3, Math.floor(s / 3));
-            ctx.fillStyle = rgbStr(info.color);
-            ctx.fillRect(x0, y0, s, barH);
-            ctx.strokeStyle = 'rgba(38,24,12,0.65)';
-            ctx.beginPath();
-            ctx.moveTo(x0, y0 + barH);
-            ctx.lineTo(x0 + s, y0 + barH);
-            ctx.stroke();
+            if (slope === 2) {
+              ctx.fillStyle = rgbStr(info.color);
+              ctx.beginPath();
+              ctx.moveTo(x0, y0 + s);
+              ctx.lineTo(x0 + s - barH, y0);
+              ctx.lineTo(x0 + s, y0);
+              ctx.lineTo(x0 + s, y0 + barH);
+              ctx.lineTo(x0 + barH, y0 + s);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(242,206,152,0.85)';
+              ctx.beginPath(); ctx.moveTo(x0, y0 + s); ctx.lineTo(x0 + s, y0); ctx.stroke();
+            } else if (slope === 1) {
+              ctx.fillStyle = rgbStr(info.color);
+              ctx.beginPath();
+              ctx.moveTo(x0, y0);
+              ctx.lineTo(x0 + barH, y0);
+              ctx.lineTo(x0 + s, y0 + s);
+              ctx.lineTo(x0 + s - barH, y0 + s);
+              ctx.lineTo(x0, y0 + barH);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(242,206,152,0.85)';
+              ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + s, y0 + s); ctx.stroke();
+            } else {
+              ctx.fillStyle = rgbStr(info.color);
+              ctx.fillRect(x0, y0, s, barH);
+              ctx.strokeStyle = 'rgba(38,24,12,0.65)';
+              ctx.beginPath();
+              ctx.moveTo(x0, y0 + barH);
+              ctx.lineTo(x0 + s, y0 + barH);
+              ctx.stroke();
+            }
           } else if (info.cat === 'door') {
             const pad = Math.max(2, Math.floor(s * 0.2));
             ctx.fillStyle = rgbStr(info.color);
@@ -567,6 +607,21 @@ def build_viewer_html(output_path: str | Path, files: Iterable[tuple[str, Path, 
 
 if __name__ == "__main__":
     targets = [
+        (
+            "vila_arvore_v4",
+            ROOT / "output" / "vila_arvore_v4.twpack",
+            [[21, 29], [52, 29], [80, 37], [108, 29]],
+        ),
+        (
+            "vila_arvore_calamity",
+            ROOT / "output" / "vila_arvore_calamity.twpack",
+            [[39, 39], [56, 39], [76, 39], [19, 31]],
+        ),
+        (
+            "base_principal_calamity",
+            ROOT / "output" / "base_principal_calamity.twpack",
+            [[40, 35], [16, 25], [40, 17], [22, 43]],
+        ),
         ("casa_pre_hardmode", ROOT / "output" / "casa_pre_hardmode.twpack", [[4, 20], [15, 20], [16, 13]]),
         ("tiny_wooden_house", ROOT / "samples" / "calibracao.twpack", [[3, 13]]),
     ]

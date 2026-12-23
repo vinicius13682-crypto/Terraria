@@ -82,6 +82,12 @@ TILE_CATALOG: dict[str, MaterialSpec] = {
     "rich_mahogany": MaterialSpec("rich_mahogany", "Rich Mahogany", 157, "solid", "pre_boss", color=(138, 72, 62)),
     "red_brick": MaterialSpec("red_brick", "Red Brick", 39, "solid", "pre_boss", color=(158, 74, 62)),
     "mudstone_brick": MaterialSpec("mudstone_brick", "Mudstone Brick", 118, "solid", "pre_boss", color=(136, 98, 92)),
+    "living_wood": MaterialSpec("living_wood", "Living Wood", 191, "solid", "pre_boss", color=(102, 66, 40)),
+    "living_leaf": MaterialSpec("living_leaf", "Leaf Block", 192, "solid", "pre_boss", color=(48, 134, 58)),
+    "wood_beam": MaterialSpec(
+        "wood_beam", "Wooden Beam", 124, "furniture", "pre_boss",
+        size=(1, 1), color=(112, 76, 46), solid=False,
+    ),
     # pre_hardmode
     "stone_slab": MaterialSpec("stone_slab", "Stone Slab", 311, "solid", "pre_hardmode", color=(132, 136, 144)),
     "obsidian_brick": MaterialSpec("obsidian_brick", "Obsidian Brick", 75, "solid", "pre_hardmode", color=(78, 68, 102)),
@@ -138,6 +144,18 @@ WALL_CATALOG: dict[str, MaterialSpec] = {
     "boreal_wood_wall": MaterialSpec(
         "boreal_wood_wall", "Boreal Wood Wall", 150, "wall", "pre_boss",
         color=(82, 62, 48), is_wall=True, solid=False,
+    ),
+    "living_wood_wall": MaterialSpec(
+        "living_wood_wall", "Living Wood Wall", 78, "wall", "pre_boss",
+        color=(68, 44, 28), is_wall=True, solid=False,
+    ),
+    "living_leaf_wall": MaterialSpec(
+        "living_leaf_wall", "Living Leaf Wall", 60, "wall", "pre_boss",
+        color=(32, 94, 42), is_wall=True, solid=False,
+    ),
+    "wood_fence": MaterialSpec(
+        "wood_fence", "Wooden Fence", 106, "wall", "pre_boss",
+        color=(128, 90, 56), is_wall=True, solid=False,
     ),
     # pre_hardmode
     "stone_slab_wall": MaterialSpec(

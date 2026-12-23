@@ -70,6 +70,13 @@ def render_preview(
         spec = WALL_CATALOG.get(cell.wall)
         rgb = spec.color if spec else (80, 80, 96)
         x0, y0 = x * s, y * s
+        if cell.wall == "wood_fence":
+            # Crisp wooden picket bars + cross rail
+            mid_y = y0 + s // 2
+            draw.rectangle([x0, mid_y - 1, x0 + s - 1, mid_y + 1], fill=(*rgb, 240))
+            for px in (x0 + max(1, s // 5), x0 + s - max(2, s // 5) - 2):
+                draw.rectangle([px, y0 + 1, px + 2, y0 + s - 1], fill=(*rgb, 255))
+            continue
         alpha = 190 if cell.wall == "glass_wall" else 235
         draw.rectangle([x0, y0, x0 + s - 1, y0 + s - 1], fill=(*rgb, alpha))
         if cell.wall == "glass_wall":
@@ -94,9 +101,22 @@ def render_preview(
                     draw.rectangle([x0, y0, x1, y1], outline=(0, 0, 0, 55))
 
         elif cat == "platform":
-            bar_h = max(3, s // 3)
-            draw.rectangle([x0, y0, x1, y0 + bar_h], fill=(*rgb, 255))
-            draw.line([x0, y0 + bar_h, x1, y0 + bar_h], fill=(40, 26, 14, 180), width=1)
+            bar_h = max(4, s // 3 + 1)
+            if cell.slope == SLOPE_DOWN_LEFT:
+                # Rising up-right diagonal hammered stair (/) — meets adjacent corners seamlessly
+                pts = [(x0, y1), (x1 - bar_h + 1, y0), (x1 + 1, y0), (x1 + 1, y0 + bar_h), (x0 + bar_h, y1 + 1), (x0, y1 + 1)]
+                draw.polygon(pts, fill=(*rgb, 255))
+                draw.line([x0, y1, x1, y0], fill=(242, 206, 152, 235), width=2)
+                draw.line([x0 + bar_h, y1, x1, y0 + bar_h], fill=(40, 26, 14, 190), width=1)
+            elif cell.slope == SLOPE_DOWN_RIGHT:
+                # Rising up-left diagonal hammered stair (\) — meets adjacent corners seamlessly
+                pts = [(x0, y0), (x0 + bar_h, y0), (x1 + 1, y1 + 1), (x1 - bar_h + 1, y1 + 1), (x0, y0 + bar_h), (x0, y0)]
+                draw.polygon(pts, fill=(*rgb, 255))
+                draw.line([x0, y0, x1, y1], fill=(242, 206, 152, 235), width=2)
+                draw.line([x0, y0 + bar_h, x1 - bar_h, y1], fill=(40, 26, 14, 190), width=1)
+            else:
+                draw.rectangle([x0, y0, x1, y0 + bar_h - 1], fill=(*rgb, 255))
+                draw.line([x0, y0 + bar_h - 1, x1, y0 + bar_h - 1], fill=(40, 26, 14, 180), width=1)
 
         elif cat == "door":
             pad = max(2, s // 5)

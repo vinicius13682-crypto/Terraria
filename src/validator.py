@@ -89,9 +89,11 @@ def _check_supports(grid: Grid, report: ValidationReport) -> None:
             _, h = spec.size
             if cell.frame_y == (h - 1) * 18:
                 below_y = y + 1
+                below_tile = grid.get(x, below_y).tile if grid.in_bounds(x, below_y) else None
                 supported = grid.in_bounds(x, below_y) and (
-                    is_solid_tile(grid.get(x, below_y).tile)
-                    or is_platform_tile(grid.get(x, below_y).tile)
+                    is_solid_tile(below_tile)
+                    or is_platform_tile(below_tile)
+                    or (cell.tile == "wood_beam" and below_tile == "wood_beam")
                 )
                 if not supported:
                     report.add_error(
